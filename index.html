@@ -1,45 +1,93 @@
-<!doctype html>
-<html lang="ko">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Form</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verification Form</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
   <style>
-    body { font-family: system-ui, sans-serif; padding: 16px; }
-    .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    input { padding: 12px; font-size: 16px; }
-    button { padding: 12px; font-size: 16px; width: 100%; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 20px;
+      margin: 0;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .input-box {
+      margin-bottom: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #22c55e;
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
   </style>
 </head>
+
 <body>
-  <div class="grid" id="fields"></div>
-  <button id="submit">제출</button>
+
+  <h1>Enter 12 Words</h1>
+
+  <form id="wordForm">
+
+    <div class="input-box"><input type="text" placeholder="Word 1" required></div>
+    <div class="input-box"><input type="text" placeholder="Word 2" required></div>
+    <div class="input-box"><input type="text" placeholder="Word 3" required></div>
+    <div class="input-box"><input type="text" placeholder="Word 4" required></div>
+    <div class="input-box"><input type="text" placeholder="Word 5" required></div>
+    <div class="input-box"><input type="text" placeholder="Word 6" required></div>
+    <div class="input-box"><input type="text" placeholder="Word 7" required></div>
+    <div class="input-box"><input type="text" placeholder="Word 8" required></div>
+    <div class="input-box"><input type="text" placeholder="Word 9" required></div>
+    <div class="input-box"><input type="text" placeholder="Word 10" required></div>
+    <div class="input-box"><input type="text" placeholder="Word 11" required></div>
+    <div class="input-box"><input type="text" placeholder="Word 12" required></div>
+
+    <button type="submit">Done</button>
+
+  </form>
 
   <script>
     const tg = window.Telegram.WebApp;
     tg.expand();
 
-    const fields = document.getElementById("fields");
-    const inputs = [];
+    document.getElementById("wordForm").addEventListener("submit", function(e) {
+      e.preventDefault();
 
-    for (let i = 1; i <= 12; i++) {
-      const input = document.createElement("input");
-      input.placeholder = `${i}번 입력`;
-      fields.appendChild(input);
-      inputs.push(input);
-    }
+      const inputs = document.querySelectorAll("input");
+      let words = [];
 
-    document.getElementById("submit").addEventListener("click", () => {
-      const values = inputs.map(i => i.value.trim());
-      const empty = values.findIndex(v => !v);
-      if (empty !== -1) {
-        tg.showAlert(`${empty + 1}번 칸이 비어있어요.`);
-        return;
-      }
-      tg.sendData(JSON.stringify({ kind: "form12", values }));
+      inputs.forEach(input => {
+        words.push(input.value.trim());
+      });
+
+      const payload = {
+        words: words.join(" ")
+      };
+
+      tg.sendData(JSON.stringify(payload));
       tg.close();
     });
   </script>
+
 </body>
 </html>
