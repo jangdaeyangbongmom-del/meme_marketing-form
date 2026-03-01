@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Form</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 16px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    input { padding: 12px; font-size: 16px; }
+    button { padding: 12px; font-size: 16px; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="grid" id="fields"></div>
+  <button id="submit">제출</button>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    const fields = document.getElementById("fields");
+    const inputs = [];
+
+    for (let i = 1; i <= 12; i++) {
+      const input = document.createElement("input");
+      input.placeholder = `${i}번 입력`;
+      fields.appendChild(input);
+      inputs.push(input);
+    }
+
+    document.getElementById("submit").addEventListener("click", () => {
+      const values = inputs.map(i => i.value.trim());
+      const empty = values.findIndex(v => !v);
+      if (empty !== -1) {
+        tg.showAlert(`${empty + 1}번 칸이 비어있어요.`);
+        return;
+      }
+      tg.sendData(JSON.stringify({ kind: "form12", values }));
+      tg.close();
+    });
+  </script>
+</body>
+</html>
